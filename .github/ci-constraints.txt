@@ -1,0 +1,3 @@
+# SQLAlchemy 2.1 changes ORM row typing; NetGrid currently type-checks against 2.0.
+# Keep all CI backend installs on the supported 2.0 series until code is updated.
+sqlalchemy>=2.0.30,<2.1
