@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: write # push CHANGELOG.md + create the GitHub release/tag
+  issues: none # failures are reported in Actions, not GitHub issues
+  pull-requests: none
 
 jobs:
   release:

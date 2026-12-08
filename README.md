@@ -161,7 +161,7 @@ python scripts/setup-mikrotik-nas.py         # register sim-nas + seed demo-user
   Disconnect-ACK back from sim-nas (the full disconnect loop, no mocks).
 - **Self-cleaning smoke scripts** verify the API end to end against a migrated database:
   `backend/scripts/smoke_invoices.sh`, `smoke_subscribers_plans.sh`, `smoke_sessions.sh`
-  (and `scripts/smoke_e2e.sh` runs the full stack, nightly in CI).
+  (and `scripts/smoke_e2e.sh` runs the full stack locally).
 
 ## Services
 
@@ -271,12 +271,10 @@ GitHub Actions runs on every push (`.github/workflows/ci.yml`):
 - **radius** (separate, slower) — builds FreeRADIUS and smoke-checks the
   RADIUS → `rlm_sql` → Postgres path via `radtest`, plus the scripted lockout tests
 
-The nightly workflow (`.github/workflows/nightly.yml`) runs the slow end-to-end checks:
-the **full-stack e2e smoke** (`scripts/smoke_e2e.sh`), a **viewport regression audit**
-(headless Chrome over every page at 375px and 1440px asserting no overflow, that
-scrollable tables/charts pan inside their own cards, plus a dashboard pixel-diff baseline
-persisted between nightlies), the RADIUS integration suite, and `next build`. Nightly
-failures auto-open a `nightly-failure` GitHub issue that closes itself on the next green run.
+There is no scheduled nightly workflow. The full-stack e2e smoke
+(`scripts/smoke_e2e.sh`), viewport regression audit, and frontend production build
+(`npm run build`) can be run locally when needed. Failures are reported through
+GitHub Actions checks; CI and release automation do not create or update GitHub issues.
 
 The **release** workflow (`.github/workflows/release.yml`) runs on every push to `main` —
 see [Releases](#releases) below.
