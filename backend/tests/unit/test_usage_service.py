@@ -298,9 +298,7 @@ async def test_usage_report_matches_aggregation_and_computes_pct(session):
     await _seed_session(session, username="bob", in_octets=1024**3, out_octets=1024**3)  # 2 GiB
     await session.commit()
 
-    (row,) = await usage_service.get_usage_report(
-        session, start=WINDOW_START, end=WINDOW_END
-    )
+    (row,) = await usage_service.get_usage_report(session, start=WINDOW_START, end=WINDOW_END)
     assert row.total_gb == 2.0
     assert row.pct_used == 20.0  # 2 / 10 quota
     assert row.plan_name == "Starter"
@@ -313,9 +311,7 @@ async def test_usage_report_pct_none_when_plan_has_no_quota(session):
     await _seed_session(session, username="bob", in_octets=1024**3, out_octets=0)
     await session.commit()
 
-    (row,) = await usage_service.get_usage_report(
-        session, start=WINDOW_START, end=WINDOW_END
-    )
+    (row,) = await usage_service.get_usage_report(session, start=WINDOW_START, end=WINDOW_END)
     assert row.quota_gb is None
     assert row.pct_used is None
     assert row.total_gb == 1.0
